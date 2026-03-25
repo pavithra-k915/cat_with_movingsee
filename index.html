@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dusky Cat Cursor Eyes</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#081b33;
+    font-family:sans-serif;
+}
+
+/* Panel */
+
+.panel{
+    width:600px;
+    height:420px;
+    background:linear-gradient(145deg,#0a2c55,#0f3f7a);
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Cat */
+
+svg{
+    width:300px;
+}
+
+/* Eyes */
+
+.eye{
+    fill:white;
+}
+
+.pupil{
+    fill:#111;
+}
+
+/* Cat color */
+
+.cat{
+    fill:#3a3a3a;
+}
+
+/* inner ear */
+
+.inner-ear{
+    fill:#d98c8c;
+}
+
+/* whiskers */
+
+.whisker{
+    stroke:white;
+    stroke-width:2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<svg viewBox="0 0 300 300">
+
+<!-- ears -->
+<polygon class="cat" points="70,90 120,20 140,100"/>
+<polygon class="cat" points="230,90 180,20 160,100"/>
+
+<polygon class="inner-ear" points="85,85 120,35 130,90"/>
+<polygon class="inner-ear" points="215,85 180,35 170,90"/>
+
+<!-- head -->
+<circle class="cat" cx="150" cy="160" r="100"/>
+
+<!-- eyes -->
+<circle class="eye" cx="110" cy="150" r="28"/>
+<circle class="eye" cx="190" cy="150" r="28"/>
+
+<!-- pupils -->
+<circle id="p1" class="pupil" cx="110" cy="150" r="10"/>
+<circle id="p2" class="pupil" cx="190" cy="150" r="10"/>
+
+<!-- nose -->
+<polygon points="145,180 155,180 150,190" fill="#ff9aa2"/>
+
+<!-- mouth -->
+<path d="M150 190 Q135 205 125 200" stroke="white" fill="none"/>
+<path d="M150 190 Q165 205 175 200" stroke="white" fill="none"/>
+
+<!-- whiskers -->
+<line class="whisker" x1="60" y1="170" x2="120" y2="170"/>
+<line class="whisker" x1="60" y1="190" x2="120" y2="185"/>
+
+<line class="whisker" x1="180" y1="170" x2="240" y2="170"/>
+<line class="whisker" x1="180" y1="185" x2="240" y2="190"/>
+
+</svg>
+
+</div>
+
+<script>
+
+const pupils=[
+document.getElementById("p1"),
+document.getElementById("p2")
+];
+
+document.addEventListener("mousemove",(e)=>{
+
+pupils.forEach(p=>{
+
+const rect=p.getBoundingClientRect();
+
+const x=rect.left+rect.width/2;
+const y=rect.top+rect.height/2;
+
+const angle=Math.atan2(e.clientY-y,e.clientX-x);
+
+const moveX=Math.cos(angle)*10;
+const moveY=Math.sin(angle)*10;
+
+p.setAttribute("transform",`translate(${moveX},${moveY})`);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
